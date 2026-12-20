@@ -1,0 +1,271 @@
+{
+  "scope": "acute intervention after training; no retraining; same IID/OOD examples",
+  "source_variant": "lattice",
+  "seed": 1,
+  "task": "rule",
+  "results": {
+    "unchanged": {
+      "config": {},
+      "iid": {
+        "accuracy": 0.6848958333333334,
+        "known_accuracy": 0.6217948717948718,
+        "absent_accuracy": 0.9583333333333334,
+        "n": 384,
+        "n_known": 312,
+        "n_absent": 72,
+        "majority_baseline": 0.1875,
+        "loss": 0.861935555934906,
+        "max_gain_sum": 0.9661080837249756,
+        "mean_gain_sum": 0.471951887011528,
+        "mean_state_rms": 0.9215287864208221,
+        "mean_null": 0.5280481204390526
+      },
+      "ood": {
+        "accuracy": 0.3411458333333333,
+        "known_accuracy": 0.3411458333333333,
+        "absent_accuracy": null,
+        "n": 384,
+        "n_known": 384,
+        "n_absent": 0,
+        "majority_baseline": 0.234375,
+        "loss": 2.2946889400482178,
+        "max_gain_sum": 0.9663176536560059,
+        "mean_gain_sum": 0.47794677317142487,
+        "mean_state_rms": 0.9032923132181168,
+        "mean_null": 0.5220532193779945
+      }
+    },
+    "independent": {
+      "config": {
+        "gain": "independent"
+      },
+      "iid": {
+        "accuracy": 0.6666666666666666,
+        "known_accuracy": 0.5993589743589743,
+        "absent_accuracy": 0.9583333333333334,
+        "n": 384,
+        "n_known": 312,
+        "n_absent": 72,
+        "majority_baseline": 0.1875,
+        "loss": 0.9212481379508972,
+        "max_gain_sum": 3.411881446838379,
+        "mean_gain_sum": 0.79322350025177,
+        "mean_state_rms": 1.1404600739479065,
+        "mean_null": null
+      },
+      "ood": {
+        "accuracy": 0.3229166666666667,
+        "known_accuracy": 0.3229166666666667,
+        "absent_accuracy": null,
+        "n": 384,
+        "n_known": 384,
+        "n_absent": 0,
+        "majority_baseline": 0.234375,
+        "loss": 2.316338062286377,
+        "max_gain_sum": 3.396073341369629,
+        "mean_gain_sum": 0.8005270063877106,
+        "mean_state_rms": 1.1156739592552185,
+        "mean_null": null
+      }
+    },
+    "softmax": {
+      "config": {
+        "gain": "softmax"
+      },
+      "iid": {
+        "accuracy": 0.6927083333333334,
+        "known_accuracy": 0.6378205128205128,
+        "absent_accuracy": 0.9305555555555556,
+        "n": 384,
+        "n_known": 312,
+        "n_absent": 72,
+        "majority_baseline": 0.1875,
+        "loss": 0.869565486907959,
+        "max_gain_sum": 0.9999779462814331,
+        "mean_gain_sum": 0.5400867015123367,
+        "mean_state_rms": 0.9807096719741821,
+        "mean_null": 0.45991330593824387
+      },
+      "ood": {
+        "accuracy": 0.3671875,
+        "known_accuracy": 0.3671875,
+        "absent_accuracy": null,
+        "n": 384,
+        "n_known": 384,
+        "n_absent": 0,
+        "majority_baseline": 0.234375,
+        "loss": 2.201892614364624,
+        "max_gain_sum": 0.9999830722808838,
+        "mean_gain_sum": 0.549387589097023,
+        "mean_state_rms": 0.9587695747613907,
+        "mean_null": 0.4506124034523964
+      }
+    },
+    "no_recode": {
+      "config": {
+        "recode": false
+      },
+      "iid": {
+        "accuracy": 0.15364583333333334,
+        "known_accuracy": 0.1891025641025641,
+        "absent_accuracy": 0.0,
+        "n": 384,
+        "n_known": 312,
+        "n_absent": 72,
+        "majority_baseline": 0.1875,
+        "loss": 3.1937577724456787,
+        "max_gain_sum": 0.9533318877220154,
+        "mean_gain_sum": 0.5605762302875519,
+        "mean_state_rms": 0.6379625573754311,
+        "mean_null": 0.4394237846136093
+      },
+      "ood": {
+        "accuracy": 0.1796875,
+        "known_accuracy": 0.1796875,
+        "absent_accuracy": null,
+        "n": 384,
+        "n_known": 384,
+        "n_absent": 0,
+        "majority_baseline": 0.234375,
+        "loss": 3.407745838165283,
+        "max_gain_sum": 0.9628016352653503,
+        "mean_gain_sum": 0.5594321489334106,
+        "mean_state_rms": 0.6412248685956001,
+        "mean_null": 0.44056786596775055
+      }
+    },
+    "no_feedback": {
+      "config": {
+        "feedback": false
+      },
+      "iid": {
+        "accuracy": 0.6276041666666666,
+        "known_accuracy": 0.5705128205128205,
+        "absent_accuracy": 0.875,
+        "n": 384,
+        "n_known": 312,
+        "n_absent": 72,
+        "majority_baseline": 0.1875,
+        "loss": 0.9614483118057251,
+        "max_gain_sum": 0.952916145324707,
+        "mean_gain_sum": 0.4710427224636078,
+        "mean_state_rms": 0.91695936024189,
+        "mean_null": 0.5289572775363922
+      },
+      "ood": {
+        "accuracy": 0.3203125,
+        "known_accuracy": 0.3203125,
+        "absent_accuracy": null,
+        "n": 384,
+        "n_known": 384,
+        "n_absent": 0,
+        "majority_baseline": 0.234375,
+        "loss": 2.3454887866973877,
+        "max_gain_sum": 0.9538247585296631,
+        "mean_gain_sum": 0.4719085469841957,
+        "mean_state_rms": 0.8975853025913239,
+        "mean_null": 0.5280914753675461
+      }
+    },
+    "feedforward": {
+      "config": {
+        "topology": "feedforward",
+        "feedback": false
+      },
+      "iid": {
+        "accuracy": 0.6041666666666666,
+        "known_accuracy": 0.5576923076923077,
+        "absent_accuracy": 0.8055555555555556,
+        "n": 384,
+        "n_known": 312,
+        "n_absent": 72,
+        "majority_baseline": 0.1875,
+        "loss": 1.0451345443725586,
+        "max_gain_sum": 0.9529898762702942,
+        "mean_gain_sum": 0.4058767631649971,
+        "mean_state_rms": 0.905088484287262,
+        "mean_null": 0.5941232442855835
+      },
+      "ood": {
+        "accuracy": 0.3125,
+        "known_accuracy": 0.3125,
+        "absent_accuracy": null,
+        "n": 384,
+        "n_known": 384,
+        "n_absent": 0,
+        "majority_baseline": 0.234375,
+        "loss": 2.340660572052002,
+        "max_gain_sum": 0.9537968635559082,
+        "mean_gain_sum": 0.40431133657693863,
+        "mean_state_rms": 0.8885328024625778,
+        "mean_null": 0.5956886559724808
+      }
+    },
+    "stack": {
+      "config": {
+        "topology": "stack"
+      },
+      "iid": {
+        "accuracy": 0.3203125,
+        "known_accuracy": 0.16987179487179488,
+        "absent_accuracy": 0.9722222222222222,
+        "n": 384,
+        "n_known": 312,
+        "n_absent": 72,
+        "majority_baseline": 0.1875,
+        "loss": 1.6138395071029663,
+        "max_gain_sum": 0.9193041920661926,
+        "mean_gain_sum": 0.2815854102373123,
+        "mean_state_rms": 0.8829946964979172,
+        "mean_null": 0.7184145599603653
+      },
+      "ood": {
+        "accuracy": 0.057291666666666664,
+        "known_accuracy": 0.057291666666666664,
+        "absent_accuracy": null,
+        "n": 384,
+        "n_known": 384,
+        "n_absent": 0,
+        "majority_baseline": 0.234375,
+        "loss": 3.4156367778778076,
+        "max_gain_sum": 0.9193041920661926,
+        "mean_gain_sum": 0.27618519961833954,
+        "mean_state_rms": 0.8674310743808746,
+        "mean_null": 0.7238148152828217
+      }
+    },
+    "dense": {
+      "config": {
+        "topology": "dense"
+      },
+      "iid": {
+        "accuracy": 0.3385416666666667,
+        "known_accuracy": 0.28846153846153844,
+        "absent_accuracy": 0.5555555555555556,
+        "n": 384,
+        "n_known": 312,
+        "n_absent": 72,
+        "majority_baseline": 0.1875,
+        "loss": 2.0662827491760254,
+        "max_gain_sum": 0.9795781373977661,
+        "mean_gain_sum": 0.6210733205080032,
+        "mean_state_rms": 0.9195059537887573,
+        "mean_null": 0.37892667204141617
+      },
+      "ood": {
+        "accuracy": 0.16666666666666666,
+        "known_accuracy": 0.16666666666666666,
+        "absent_accuracy": null,
+        "n": 384,
+        "n_known": 384,
+        "n_absent": 0,
+        "majority_baseline": 0.234375,
+        "loss": 3.145885944366455,
+        "max_gain_sum": 0.9816451072692871,
+        "mean_gain_sum": 0.6268521398305893,
+        "mean_state_rms": 0.9038703292608261,
+        "mean_null": 0.3731478825211525
+      }
+    }
+  }
+}
