@@ -6,6 +6,10 @@ Experimental architecture inspired by Antti Luode's idea of a three-dimensional 
 
 This is a research sandbox, not a reconstruction of biological cortex, a pretrained LLM, or evidence that neural tissue performs these exact equations. The first experiment trains everything from scratch on synthetic tasks. No downloaded data or model weights, no handcrafted answer policy, no GPU requirement.
 
+## Manim explainer
+
+[Build the cinematic animation](manim/README.md): the lattice, cortical-column and L6b hypotheses, persistent control, and measured Phase 4A results. Run `manim\render.bat preview` or `manim\render.bat` after installing the Manim dependencies.
+
 ## Phase 4A — feedback-driven reversal
 
 [Phase 4A report](PHASE4A.md) and [full receipts](results/phase4a/summary.json): hidden, unsignalled reversals with noisy success/failure feedback. A frozen lattice executes internally selected operations. Learned persistent control reaches 85.3% rule selection versus 50.0% with state reset; the adaptive gate trades fewer false switches for slower real reversals.
