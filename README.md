@@ -1,5 +1,7 @@
 # CorticalTransformer
 
+Check out the video. CorticalFilm.mp4 - a manim animation created from the site data. 
+
 **A battery of transformer-like cortical columns, not just a stack.**
 
 Experimental architecture inspired by Antti Luode's idea of a three-dimensional lattice of connected transformer blocks and König & Negrello's [*The neuroscience of transformers*](https://doi.org/10.1007/s11571-026-10566-5) (2026). Each column carries a vector state, communicates with its neighbors, and performs a local nonlinear update. All columns settle synchronously over several recurrent cycles.
