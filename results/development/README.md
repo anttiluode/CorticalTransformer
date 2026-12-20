@@ -1,5 +1,7 @@
 # Phase 2 results — 20 December 2026
 
+**Phase 3 correction:** the weak-cue rows below scale query/rule but not role flag, hence mix amplitude and direction. See [the corrected axis audit](../../PHASE3.md) for pure uniform scaling and fixed-norm direction-only tests. Historical receipts are unchanged.
+
 **63 trained models, 3 seeds per arm per task.** NumPy CPU runs on the 2×2×2 lattice, width 24, 2 heads, 4 synchronous cycles; 48 examples/update, Adam lr 0.003. Lookup: 400 updates, 384 eval examples. Switch: 650 updates, 256 eval examples. Mixed: 900 updates, 256 eval examples. Test sets are fixed, not used to select checkpoints. Each row equally weights the three seeds. Original Phase 1 receipts are preserved.
 
 Separate pilot-style tasks use independent distributions. Cross-task comparisons are descriptive; training lengths differ.
@@ -65,7 +67,7 @@ Held-layout switch test, fresh present-query examples. Reduce either the content
 | develop | 32.8% | 81.2% | 11.6% |
 | abrupt | 41.3% | 82.6% | 26.0% |
 
-Isolation moves sensitivity into the controller; it **does not itself solve** sensitivity. A normalized or bounded cue encoder is an obvious fresh hypothesis. The values above use present-only held-layout contexts, not the IID stress table (which includes absent cases).
+The old ratio perturbation identifies dependence on the controller cue; it does not establish a pure amplitude defect. Phase 3 corrects this interpretation. The values above use present-only held-layout contexts, not the IID stress table (which includes absent cases).
 
 ## Harder mixed-task limitation
 

@@ -21,14 +21,14 @@ VARIANTS={
 }
 
 def inspect(model,task,batch,**kwargs):
-    x,read,y,_=batch
+    x,read,y,meta=batch
     pred,trace=model.forward(x,read,trace=True,**kwargs)
     logits=pred.data
     guess=logits.argmax(-1)
     known=y!=task.absent
     def acc(mask):
         return float(np.mean(guess[mask]==y[mask])) if mask.any() else None
-    return {"accuracy":acc(np.ones(len(y),bool)),
+    result={"accuracy":acc(np.ones(len(y),bool)),
             "known_accuracy":acc(known),
             "absent_accuracy":acc(~known),
             "n":int(len(y)),"n_known":int(known.sum()),"n_absent":int((~known).sum()),
@@ -38,6 +38,19 @@ def inspect(model,task,batch,**kwargs):
             "mean_gain_sum":float(np.mean([t["mean_gain_sum"] for t in trace])),
             "mean_state_rms":float(np.mean([t["state_rms"] for t in trace])),
             "mean_null":None if trace[0]["mean_null"] is None else float(np.mean([t["mean_null"] for t in trace]))}
+    if type(task) is RoutingTask:
+        q=np.array([m["query"] for m in meta])%task.values
+        pl=logits[:,:task.values]
+        held_logit=pl[np.arange(len(y)),q]
+        margin=held_logit-(pl.sum(1)-held_logit)/(task.values-1)
+        on_class=known&(y==q)
+        result["excluded_class_diagnostic"]={
+            "n_present":int(known.sum()),"n_true_qmod":int(on_class.sum()),
+            "prediction_rate_qmod":float((guess[known]==q[known]).mean()) if known.any() else None,
+            "accuracy_true_qmod":acc(on_class),
+            "qmod_logit_minus_other_payloads":float(margin[known].mean()) if known.any() else None,
+            "qmod_gap_true_qmod":float(margin[on_class].mean()) if on_class.any() else None}
+    return result
 
 def train_one(config,variant,seed,args,out):
     config=replace(config,**VARIANTS[variant])

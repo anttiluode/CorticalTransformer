@@ -6,6 +6,10 @@ Experimental architecture inspired by Antti Luode's idea of a three-dimensional 
 
 This is a research sandbox, not a reconstruction of biological cortex, a pretrained LLM, or evidence that neural tissue performs these exact equations. The first experiment trains everything from scratch on synthetic tasks. No downloaded data or model weights, no handcrafted answer policy, no GPU requirement.
 
+## Phase 3 — persistent commands and corrected cue geometry
+
+[Phase 3 report](PHASE3.md): balanced amplitude/direction interventions, capacity and layout controls, cross-trial command memory and frozen state transplantation. All historical experiment receipts remain intact.
+
 ## Phase 2 — developing control circuitry
 
 The new [development experiment](DEVELOPMENT.md) repairs the original key/payload exclusion confound and adds a separate recurrent, L6b-inspired controller with gradual or abrupt sensory disconnection. The Phase 1 implementation and receipts below remain unchanged. Start with `python -m unittest -v test_cortical test_development` and see the new guide for reproducible commands.

@@ -1,5 +1,7 @@
 # Phase 2 — developing control circuitry
 
+**Later correction:** [Phase 3](PHASE3.md) shows that the old weak-cue test changes cue-to-flag direction, not just amplitude, and adds matched spatial/capacity and persistent-memory controls.
+
 **Research question:** Can a transformer-like lattice learn to route and transform content with a partly independent, recurrent controller, and does gradual sensory disconnection help it learn?
 
 This is a computational experiment inspired by [Zolnik et al., *The layer 6b theory of attention* (2026)](https://doi.org/10.1016/j.neuron.2025.11.024), especially the developmental question in Box 3; see also their [2024 mouse circuit study](https://doi.org/10.1016/j.neuron.2023.11.021). It is not a physiological model of layer 6b, thalamus, or consciousness. The old architecture, task generators, and Phase 1 receipts are preserved exactly.

@@ -21,7 +21,7 @@ class RoutingTask:
         self.qslice=slice(self.keys+self.values,2*self.keys+self.values)
         self.vslice=slice(self.keys,self.keys+self.values)
 
-    def batch(self,rng,size,ood=False,absent_rate=.2):
+    def batch(self,rng,size,ood=False,absent_rate=.2,exclude=True):
         """Hold key/value pairs (k,k modulo values) out of every training
         source. OOD: enforce one such unseen pair at the queried source.
         IID and absent tests follow the training generator but use fresh draws.
@@ -32,8 +32,11 @@ class RoutingTask:
         meta=[]
         for i in range(size):
             keys=rng.choice(self.keys,self.sources,replace=False)
-            values=rng.integers(0,self.values-1,self.sources)
-            values+=values>=keys%self.values
+            if exclude:
+                values=rng.integers(0,self.values-1,self.sources)
+                values+=values>=keys%self.values
+            else:
+                values=rng.integers(0,self.values,self.sources)
             pos=int(rng.integers(self.sources))
             absent=not ood and rng.random()<absent_rate
             if absent:

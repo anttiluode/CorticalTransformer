@@ -79,9 +79,27 @@ class BalancedTask:
                              cue_node=at, answer=int(y[i])))
         return d, r, y, meta
 
-    def stress(self, drive, cue_scale=1., value_scale=1.):
+    def stress(self, drive, cue_scale=1., value_scale=1.,
+               cue_mode="query_rule_only"):
+        """Legacy cue stress changes a ratio, not pure amplitude.
+
+        uniform: all cue channels including role; direction_only: relative
+        query/rule scaling at constant cue-vector norm; flag_only: role only.
+        """
         x = drive.copy()
-        x[:, :, self.qslice] *= cue_scale
+        mask=self.cue_channels.astype(bool)
+        if cue_mode=="uniform":
+            x[:,:,mask]*=cue_scale
+        elif cue_mode=="flag_only":
+            x[:,:,-1]*=cue_scale
+        elif cue_mode in ("query_rule_only","direction_only"):
+            x[:,:,self.qslice]*=cue_scale
+            if cue_mode=="direction_only":
+                old=np.linalg.norm(drive[:,:,mask],axis=-1,keepdims=True)
+                new=np.linalg.norm(x[:,:,mask],axis=-1,keepdims=True)
+                x[:,:,mask]*=np.divide(old,new,out=np.ones_like(old),where=new>0)
+        else:
+            raise ValueError(cue_mode)
         x[:, :, self.vslice] *= value_scale
         return x
 

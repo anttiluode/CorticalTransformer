@@ -54,7 +54,8 @@ class DevelopmentalTransformer(CorticalTransformer):
 
     def forward(self, drive, read_mask, trace=False, train=False,
                 exposure=0., probe_scale=1., details=False, control_off=False,
-                control_drive=None, query_states=None, recode_states=None):
+                control_drive=None, query_states=None, recode_states=None,
+                initial_control=None, return_control=False, extra_control_anchor=None):
         if not 0 <= exposure <= 1:
             raise ValueError("exposure outside [0,1]")
         c = self.c
@@ -89,8 +90,24 @@ class DevelopmentalTransformer(CorticalTransformer):
         cue=Tensor(control_drive*self.cue_channels)@p["cue_embed"]
         sensory=Tensor(control_drive*(1.-self.cue_channels))@p["sensory_embed"]
         anchor=cue+exposure*sensory
+        if extra_control_anchor is not None:
+            extra=Tensor.of(extra_control_anchor)
+            if extra.data.shape!=anchor.data.shape:
+                raise ValueError("extra control anchor shape mismatch")
+            anchor=anchor+extra
         field=anchor
-        ctrl=anchor
+        # Optional cross-trial state. Only the controller, not the content
+        # lattice or input field, survives a trial boundary.
+        if initial_control is not None:
+            if not self.recurrent:
+                raise ValueError("cross-trial control requires recurrent=True")
+            ctrl=Tensor.of(initial_control)
+            if ctrl.data.shape!=(b,self.n,c.width):
+                raise ValueError("initial_control shape mismatch")
+        else:
+            ctrl=anchor
+        if return_control and (details or trace):
+            raise ValueError("return_control is exclusive with trace/details")
         diary=[]
         controls=[]
         selectors=[]
@@ -138,6 +155,9 @@ class DevelopmentalTransformer(CorticalTransformer):
                                   recode_gain=float(select.data.mean())))
         out=(rms(state)*read_mask[...,None]).sum(1)
         result=out@p["readout"]+p["bias"]
+        if return_control:
+            # Tensor, not a detached array, permits training through boundaries.
+            return result,ctrl
         if details:
             return result, np.stack(controls,axis=1), np.stack(selectors,axis=1)
         return (result,diary) if trace else result

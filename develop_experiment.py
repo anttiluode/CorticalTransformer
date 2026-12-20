@@ -106,10 +106,14 @@ def train_one(config,variant,seed,args):
     x,r,y,m=iid
     scores["stress"]={}
     for scale in (.25,.5,2.,4.):
-        for kind in ("cue","value"):
-            xx=task.stress(x,cue_scale=scale if kind=="cue" else 1.,
-                          value_scale=scale if kind=="value" else 1.)
+        for kind in ("cue_uniform","cue_direction","cue_ratio","value"):
+            cue_mode={"cue_uniform":"uniform","cue_direction":"direction_only",
+                      "cue_ratio":"query_rule_only","value":"query_rule_only"}[kind]
+            xx=task.stress(x,cue_scale=scale if kind!="value" else 1.,
+                          value_scale=scale if kind=="value" else 1.,cue_mode=cue_mode)
             scores["stress"][f"{kind}_{scale:g}"]=metrics(model,task,(xx,r,y,m),variant)
+        # Backwards compatibility for old report readers, not pure amplitude.
+        scores["stress"][f"cue_{scale:g}"]=scores["stress"][f"cue_ratio_{scale:g}"]
     if variant in MODES:
         scores["acute"]={}
         for name,e,off in (("disconnected",0.,False),("sensory_connected",1.,False),("controller_off",0.,True)):
