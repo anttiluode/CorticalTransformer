@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CorticalTransformer · measured trace</title>
+<style>
+:root{color-scheme:dark;--bg:#0e151b;--panel:#17222c;--text:#e3edf3;--dim:#a1b6c4;--green:#73d9a2;--blue:#77b7ff;--gold:#edbd6c}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:15px system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:28px}h1{font-size:clamp(22px,4vw,36px);margin:0}
+p{color:var(--dim);line-height:1.55}.layout{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.panel{background:var(--panel);border:1px solid #293943;border-radius:12px;padding:16px}svg{width:100%;height:auto;min-height:300px;display:block}
+label{display:flex;align-items:center;gap:12px}input{flex:1;accent-color:var(--green)}.metric{display:flex;justify-content:space-between;border-bottom:1px solid #30404b;padding:12px 0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--dim)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+button{color:var(--text);background:#253643;border:1px solid #435866;border-radius:7px;padding:8px 12px;cursor:pointer}
+@media(max-width:700px){main{padding:16px}.layout{grid-template-columns:1fr}}
+</style>
+<main><h1>CorticalTransformer</h1><p id="subtitle"></p>
+<div class="layout"><section class="panel"><div class="legend"><span><i class="dot" style="background:#77b7ff"></i>Sensory column</span>
+<span><i class="dot" style="background:#edbd6c"></i>Cue / readout</span><span><i class="dot" style="background:#73d9a2"></i>Matching source</span></div>
+<svg id="lattice" viewBox="0 0 720 440" role="img" aria-label="Measured directed message gains on 3D lattice"></svg>
+<label>Cycle <strong id="cycle">1</strong><input type="range" id="step" min="0" value="0" step="1"></label>
+<p>Choose a column to isolate its incoming attention gains. Edge thickness measures average gain across heads, not anatomical connectivity. Node size follows measured state norm.</p>
+<button id="clear">Show all bonds</button></section>
+<aside class="panel"><h2 style="margin-top:0;font-size:20px">Trial</h2><div id="metrics"></div>
+<h2 style="font-size:20px;margin-top:24px">Column inputs</h2><div id="inputs"></div></aside></div>
+<p>This is an actual forward pass of the trained synthetic task. It is not a simulation of biological neurons. Ground-truth target highlighting is visualization only and never supplied to the model.</p></main>
+<script>
+const data={"coords":[[0,0,0],[0,0,1],[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[1,1,1]],"adj":[[1,0,0,0,1,0,0,0],[0,1,0,0,0,1,0,0],[0,0,1,0,0,0,1,0],[0,0,0,1,0,0,0,1],[1,0,0,0,1,0,0,0],[0,1,0,0,0,1,0,0],[0,0,1,0,0,0,1,0],[0,0,0,1,0,0,0,1]],"variant":"stack","seed":2,"config":{"depth":2,"rows":2,"cols":2,"width":24,"heads":2,"steps":4,"expansion":2,"topology":"stack","gain":"competitive","recode":true,"feedback":true,"threshold":1.0,"null_strength":1.0,"step_size":0.5,"anchor":0.15},"example":{"keys":[2,6,0,4],"values":[1,2,1,2],"query":0,"cue_node":7,"source_node":2,"answer":1},"predicted":3,"absent_class":5,"steps":[{"step":1,"max_gain_sum":0.7303504943847656,"mean_gain_sum":0.49865978956222534,"mean_null":0.5013402104377747,"node_norms":[2.0900886058807373,2.748631000518799,2.4779396057128906,2.353539228439331,1.0212962627410889,2.4175009727478027,1.5669561624526978,2.1669580936431885],"weights":[[0.4696836471557617,0.0,0.0,0.0,0.12650014460086823,0.0,0.0,0.0],[0.0,0.5975865125656128,0.0,0.0,0.0,0.09599055349826813,0.0,0.0],[0.0,0.0,0.3651609718799591,0.0,0.0,0.0,0.15143267810344696,0.0],[0.0,0.0,0.0,0.20819731056690216,0.0,0.0,0.0,0.3392370045185089],[0.19259586930274963,0.0,0.0,0.0,0.19259586930274963,0.0,0.0,0.0],[0.0,0.19259586930274963,0.0,0.0,0.0,0.19259586930274963,0.0,0.0],[0.0,0.0,0.19259586930274963,0.0,0.0,0.0,0.19259586930274963,0.0],[0.0,0.0,0.0,0.19873563945293427,0.0,0.0,0.0,0.2811785042285919]],"null":[0.40381619334220886,0.3064228892326355,0.48340630531311035,0.4525657296180725,0.6148082613945007,0.6148082613945007,0.6148082613945007,0.520085871219635],"state_rms":0.44277292490005493},{"step":2,"max_gain_sum":0.7269143462181091,"mean_gain_sum":0.39438188076019287,"mean_null":0.6056181192398071,"node_norms":[2.5743520259857178,3.608761787414551,3.7928621768951416,3.146808385848999,1.4224735498428345,2.913626194000244,3.253131866455078,5.694483280181885],"weights":[[0.3708433210849762,0.0,0.0,0.0,0.1875896155834198,0.0,0.0,0.0],[0.0,0.10369238257408142,0.0,0.0,0.0,0.13245296478271484,0.0,0.0],[0.0,0.0,0.3895501494407654,0.0,0.0,0.0,0.0035519441589713097,0.0],[0.0,0.0,0.0,0.08228777348995209,0.0,0.0,0.0,0.35015326738357544],[0.14321817457675934,0.0,0.0,0.0,0.3113170266151428,0.0,0.0,0.0],[0.0,0.2689287066459656,0.0,0.0,0.0,0.2580929696559906,0.0,0.0],[0.0,0.0,0.06101313233375549,0.0,0.0,0.0,0.18500642478466034,0.0],[0.0,0.0,0.0,0.03723138943314552,0.0,0.0,0.0,0.2701256573200226]],"null":[0.441567063331604,0.7638546228408813,0.6068979501724243,0.5675589442253113,0.545464813709259,0.4729783535003662,0.7539803981781006,0.6926429271697998],"state_rms":0.7124682664871216},{"step":3,"max_gain_sum":0.7016194462776184,"mean_gain_sum":0.3935290575027466,"mean_null":0.6064709424972534,"node_norms":[3.1032440662384033,4.019601345062256,5.051867961883545,3.592219829559326,2.1446478366851807,3.048882007598877,5.590673446655273,9.215243339538574],"weights":[[0.31184476613998413,0.0,0.0,0.0,0.16562750935554504,0.0,0.0,0.0],[0.0,0.0795113742351532,0.0,0.0,0.0,0.20789746940135956,0.0,0.0],[0.0,0.0,0.33006882667541504,0.0,0.0,0.0,0.02350177802145481,0.0],[0.0,0.0,0.0,0.14688734710216522,0.0,0.0,0.0,0.29576820135116577],[0.2329927384853363,0.0,0.0,0.0,0.25571367144584656,0.0,0.0,0.0],[0.0,0.22046950459480286,0.0,0.0,0.0,0.26558083295822144,0.0,0.0],[0.0,0.0,0.0479469895362854,0.0,0.0,0.0,0.16394050419330597,0.0],[0.0,0.0,0.0,0.0322718545794487,0.0,0.0,0.0,0.36820894479751587]],"null":[0.5225277543067932,0.7125911712646484,0.6464294195175171,0.5573444366455078,0.5112935304641724,0.5139496326446533,0.788112461566925,0.5995191931724548],"state_rms":1.00593101978302},{"step":4,"max_gain_sum":0.6852157115936279,"mean_gain_sum":0.38212767243385315,"mean_null":0.6178722977638245,"node_norms":[3.7467918395996094,4.18988037109375,6.352231502532959,3.9910123348236084,2.440272569656372,3.0873911380767822,7.7328410148620605,12.314120292663574],"weights":[[0.33587169647216797,0.0,0.0,0.0,0.14200527966022491,0.0,0.0,0.0],[0.0,0.09833984076976776,0.0,0.0,0.0,0.20778603851795197,0.0,0.0],[0.0,0.0,0.29597723484039307,0.0,0.0,0.0,0.04833893105387688,0.0],[0.0,0.0,0.0,0.15017938613891602,0.0,0.0,0.0,0.2647324204444885],[0.3489711880683899,0.0,0.0,0.0,0.04991043731570244,0.0,0.0,0.0],[0.0,0.20074883103370667,0.0,0.0,0.0,0.24759991466999054,0.0,0.0],[0.0,0.0,0.07568039000034332,0.0,0.0,0.0,0.15613757073879242,0.0],[0.0,0.0,0.0,0.055338986217975616,0.0,0.0,0.0,0.37940335273742676]],"null":[0.5221229791641235,0.6938741207122803,0.6556838750839233,0.5850881934165955,0.6011184453964233,0.5516512393951416,0.7681820392608643,0.5652576684951782],"state_rms":1.280449628829956}]};
+const svg=document.getElementById('lattice'), slider=document.getElementById('step');
+slider.max=data.steps.length-1;
+let selected=null;
+const el=(tag,attrs,text)=>{const a=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))a.setAttribute(k,v);if(text!==undefined)a.textContent=text;svg.append(a);return a;};
+const maxdim=Math.max(data.config.rows,data.config.cols,data.config.depth);
+const scale=Math.min(155,280/Math.max(1,maxdim-1));
+const raw=data.coords.map(([z,y,x])=>[(x-y)*scale*.95, (x+y)*scale*.34-z*scale*.9]);
+const minx=Math.min(...raw.map(p=>p[0])),maxx=Math.max(...raw.map(p=>p[0])),miny=Math.min(...raw.map(p=>p[1])),maxy=Math.max(...raw.map(p=>p[1]));
+const pos=raw.map(p=>[360+p[0]-(minx+maxx)/2,220+p[1]-(miny+maxy)/2]);
+const name=v=>v===data.absent_class?'absent':String(v);
+const metric=(label,value)=>{const row=document.createElement('div');row.className='metric';const l=document.createElement('span'),r=document.createElement('strong');l.textContent=label;r.textContent=value;row.append(l,r);return row;};
+document.getElementById('subtitle').textContent=data.variant+' · seed '+data.seed+' · '+data.config.depth+' × '+data.config.rows+' × '+data.config.cols+' columns · '+data.config.gain+' gain';
+const inputs=document.getElementById('inputs');data.example.keys.forEach((key,i)=>inputs.append(metric('Node '+i+' · key '+key,'value '+data.example.values[i])));
+function render(){const t=data.steps[+slider.value];document.getElementById('cycle').textContent=t.step;svg.replaceChildren();
+const defs=el('defs',{}),marker=document.createElementNS('http://www.w3.org/2000/svg','marker');marker.setAttribute('id','arrow');marker.setAttribute('markerWidth','5');marker.setAttribute('markerHeight','5');marker.setAttribute('refX','4');marker.setAttribute('refY','2.5');marker.setAttribute('orient','auto');const tip=document.createElementNS('http://www.w3.org/2000/svg','path');tip.setAttribute('d','M0 0 L5 2.5 L0 5Z');tip.setAttribute('fill','#b8ceda');marker.append(tip);defs.append(marker);
+for(let receiver=0;receiver<pos.length;receiver++){for(let sender=0;sender<pos.length;sender++){if(receiver===sender||!data.adj[receiver][sender]||(selected!==null&&receiver!==selected))continue;
+const a=t.weights[receiver][sender], [x1,y1]=pos[sender],[x2,y2]=pos[receiver];const dist=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/dist,uy=(y2-y1)/dist;const shift=4;
+el('line',{x1:x1+ux*18-uy*shift,y1:y1+uy*18+ux*shift,x2:x2-ux*24-uy*shift,y2:y2-uy*24+ux*shift,stroke:'#b8ceda','stroke-opacity':.14+Math.min(.8,a*.9),'stroke-width':.5+Math.min(7,a*9),'marker-end':'url(#arrow)'});
+}}
+const order=pos.map((_,i)=>i).sort((a,b)=>pos[a][1]-pos[b][1]);
+for(const i of order){const [x,y]=pos[i],z=data.coords[i][0],r=11+Math.min(12,t.node_norms[i]*.7);
+const color=i===data.example.cue_node?'#edbd6c':i===data.example.source_node?'#73d9a2':z===0?'#77b7ff':'#8ba3b0';
+const circ=el('circle',{cx:x,cy:y,r,fill:color,'fill-opacity':(selected===null||selected===i) ? .93 : .55,stroke:selected===i?'white':'#0e151b','stroke-width':selected===i?3:2,cursor:'pointer'});
+circ.addEventListener('click',()=>{selected=selected===i?null:i;render()});
+el('text',{x,y:y+4,'text-anchor':'middle',fill:'#0e151b','font-size':12,'font-weight':700,'pointer-events':'none'},i);
+el('text',{x,y:y+r+15,'text-anchor':'middle',fill:'#a1b6c4','font-size':11,'pointer-events':'none'},'z'+z);
+}
+const metrics=document.getElementById('metrics');metrics.replaceChildren();
+for(const [l,v] of [['Query key',data.example.query],['Rule',data.example.rule||'retrieve'],['Expected',name(data.example.answer)],['Predicted',name(data.predicted)],['Max sum of gains',t.max_gain_sum.toFixed(3)],['Mean null mass',t.mean_null===null?'n/a':t.mean_null.toFixed(3)],['State RMS',t.state_rms.toFixed(3)],['Selected column',selected===null?'all':selected]])metrics.append(metric(l,v));
+if(selected!==null){metrics.append(metric('Self gain',t.weights[selected][selected].toFixed(3)));if(t.null)metrics.append(metric('Null gain',t.null[selected].toFixed(3)));}
+}
+slider.addEventListener('input',render);document.getElementById('clear').addEventListener('click',()=>{selected=null;render()});render();
+</script>

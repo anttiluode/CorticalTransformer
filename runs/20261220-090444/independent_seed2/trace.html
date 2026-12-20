@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CorticalTransformer · measured trace</title>
+<style>
+:root{color-scheme:dark;--bg:#0e151b;--panel:#17222c;--text:#e3edf3;--dim:#a1b6c4;--green:#73d9a2;--blue:#77b7ff;--gold:#edbd6c}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:15px system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:28px}h1{font-size:clamp(22px,4vw,36px);margin:0}
+p{color:var(--dim);line-height:1.55}.layout{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.panel{background:var(--panel);border:1px solid #293943;border-radius:12px;padding:16px}svg{width:100%;height:auto;min-height:300px;display:block}
+label{display:flex;align-items:center;gap:12px}input{flex:1;accent-color:var(--green)}.metric{display:flex;justify-content:space-between;border-bottom:1px solid #30404b;padding:12px 0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--dim)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+button{color:var(--text);background:#253643;border:1px solid #435866;border-radius:7px;padding:8px 12px;cursor:pointer}
+@media(max-width:700px){main{padding:16px}.layout{grid-template-columns:1fr}}
+</style>
+<main><h1>CorticalTransformer</h1><p id="subtitle"></p>
+<div class="layout"><section class="panel"><div class="legend"><span><i class="dot" style="background:#77b7ff"></i>Sensory column</span>
+<span><i class="dot" style="background:#edbd6c"></i>Cue / readout</span><span><i class="dot" style="background:#73d9a2"></i>Matching source</span></div>
+<svg id="lattice" viewBox="0 0 720 440" role="img" aria-label="Measured directed message gains on 3D lattice"></svg>
+<label>Cycle <strong id="cycle">1</strong><input type="range" id="step" min="0" value="0" step="1"></label>
+<p>Choose a column to isolate its incoming attention gains. Edge thickness measures average gain across heads, not anatomical connectivity. Node size follows measured state norm.</p>
+<button id="clear">Show all bonds</button></section>
+<aside class="panel"><h2 style="margin-top:0;font-size:20px">Trial</h2><div id="metrics"></div>
+<h2 style="font-size:20px;margin-top:24px">Column inputs</h2><div id="inputs"></div></aside></div>
+<p>This is an actual forward pass of the trained synthetic task. It is not a simulation of biological neurons. Ground-truth target highlighting is visualization only and never supplied to the model.</p></main>
+<script>
+const data={"coords":[[0,0,0],[0,0,1],[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[1,1,1]],"adj":[[1,1,1,0,1,0,0,0],[1,1,0,1,0,1,0,0],[1,0,1,1,0,0,1,0],[0,1,1,1,0,0,0,1],[1,0,0,0,1,1,1,0],[0,1,0,0,1,1,0,1],[0,0,1,0,1,0,1,1],[0,0,0,1,0,1,1,1]],"variant":"independent","seed":2,"config":{"depth":2,"rows":2,"cols":2,"width":24,"heads":2,"steps":4,"expansion":2,"topology":"lattice","gain":"independent","recode":true,"feedback":true,"threshold":1.0,"null_strength":1.0,"step_size":0.5,"anchor":0.15},"example":{"keys":[2,6,0,4],"values":[1,2,1,2],"query":0,"cue_node":7,"source_node":2,"answer":1},"predicted":1,"absent_class":5,"steps":[{"step":1,"max_gain_sum":1.5691215991973877,"mean_gain_sum":0.9879046082496643,"mean_null":null,"node_norms":[2.3715646266937256,2.5685150623321533,2.4239115715026855,2.1665902137756348,1.1527414321899414,1.4163618087768555,1.170996069908142,1.4444031715393066],"weights":[[0.32704538106918335,0.05368845909833908,0.13791774213314056,0.0,0.23853711783885956,0.0,0.0,0.0],[0.359338641166687,0.1667860746383667,0.0,0.21811288595199585,0.0,0.23853711783885956,0.0,0.0],[0.4239792227745056,0.0,0.32148972153663635,0.16791385412216187,0.0,0.0,0.23853711783885956,0.0],[0.0,0.10656138509511948,0.6367908716201782,0.16958318650722504,0.0,0.0,0.0,0.4463768005371094],[0.23853711783885956,0.0,0.0,0.0,0.23853711783885956,0.23853711783885956,0.23853711783885956,0.0],[0.0,0.23853711783885956,0.0,0.0,0.23853711783885956,0.23853711783885956,0.0,0.23853711783885956],[0.0,0.0,0.23853711783885956,0.0,0.23853711783885956,0.0,0.23853711783885956,0.23853711783885956],[0.0,0.0,0.0,0.07787900418043137,0.0,0.23853711783885956,0.23853711783885956,0.2346426099538803]],"null":null,"state_rms":0.39253100752830505},{"step":2,"max_gain_sum":1.4351149797439575,"mean_gain_sum":0.888344407081604,"mean_null":null,"node_norms":[3.940415382385254,2.709442377090454,3.5127127170562744,3.1812353134155273,2.215952157974243,2.4613869190216064,2.5355536937713623,2.1343696117401123],"weights":[[0.2565642297267914,0.03166913986206055,0.046867236495018005,0.0,0.4490833878517151,0.0,0.0,0.0],[0.09566931426525116,0.03766903653740883,0.0,0.0664375051856041,0.0,0.7214655876159668,0.0,0.0],[0.39179858565330505,0.0,0.052724096924066544,0.029725251719355583,0.0,0.0,0.3423040807247162,0.0],[0.0,0.05703838914632797,0.36077532172203064,0.23419933021068573,0.0,0.0,0.0,0.22283250093460083],[0.09597235918045044,0.0,0.0,0.0,0.18221010267734528,0.040498409420251846,0.6202816963195801,0.0],[0.0,0.05252021551132202,0.0,0.0,0.4209819436073303,0.012038875371217728,0.0,0.23678994178771973],[0.0,0.0,0.3202720284461975,0.0,0.32150933146476746,0.0,0.38671109080314636,0.11922149360179901],[0.0,0.0,0.0,0.17112255096435547,0.0,0.005134201142936945,0.6976913809776306,0.026976577937602997]],"null":null,"state_rms":0.591963529586792},{"step":3,"max_gain_sum":2.5001394748687744,"mean_gain_sum":1.4446498155593872,"mean_null":null,"node_norms":[5.631713390350342,2.6299691200256348,6.003499507904053,4.330592155456543,5.569441795349121,2.671185255050659,4.875118255615234,4.819072246551514],"weights":[[0.5998924970626831,0.276185005903244,0.3411504924297333,0.0,0.4629691243171692,0.0,0.0,0.0],[0.03028041310608387,0.037300534546375275,0.0,0.09702342748641968,0.0,0.15315233170986176,0.0,0.0],[0.7104840278625488,0.0,0.37608301639556885,0.3693027198314667,0.0,0.0,0.26517894864082336,0.0],[0.0,0.40382155776023865,0.4180169999599457,0.403106689453125,0.0,0.0,0.0,0.5472809672355652],[0.6699104905128479,0.0,0.0,0.0,0.5344417095184326,0.3439910411834717,0.5009013414382935,0.0],[0.0,0.17514926195144653,0.0,0.0,0.16672594845294952,0.008066614158451557,0.0,0.033501677215099335],[0.0,0.0,0.4533981680870056,0.0,0.4583072364330292,0.0,0.3780956268310547,0.25994089245796204],[0.0,0.0,0.0,0.36096495389938354,0.0,0.6242705583572388,0.6730928421020508,0.42521125078201294]],"null":null,"state_rms":0.9644004702568054},{"step":4,"max_gain_sum":2.45688533782959,"mean_gain_sum":1.3535972833633423,"mean_null":null,"node_norms":[6.860870361328125,2.525766372680664,7.770649433135986,4.633815765380859,7.588461875915527,2.878432035446167,6.518357753753662,6.76554536819458],"weights":[[0.4252677261829376,0.44082754850387573,0.41081109642982483,0.0,0.2945560812950134,0.0,0.0,0.0],[0.1097339317202568,0.021257393062114716,0.0,0.19760966300964355,0.0,0.052493881434202194,0.0,0.0],[0.6050788760185242,0.0,0.389271080493927,0.27370312809944153,0.0,0.0,0.2949593663215637,0.0],[0.0,0.4639286696910858,0.1828925609588623,0.1437075436115265,0.0,0.0,0.0,0.2106786072254181],[0.6484887003898621,0.0,0.0,0.0,0.4945162832736969,0.5760390162467957,0.4140101969242096,0.0],[0.0,0.07993295788764954,0.0,0.0,0.17600739002227783,0.011644885875284672,0.0,0.07501301914453506],[0.0,0.0,0.4457150995731354,0.0,0.48933494091033936,0.0,0.3550209403038025,0.4564158022403717],[0.0,0.0,0.0,0.45228880643844604,0.0,0.6006710529327393,0.5509042739868164,0.48599815368652344]],"null":null,"state_rms":1.2277987003326416}]};
+const svg=document.getElementById('lattice'), slider=document.getElementById('step');
+slider.max=data.steps.length-1;
+let selected=null;
+const el=(tag,attrs,text)=>{const a=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))a.setAttribute(k,v);if(text!==undefined)a.textContent=text;svg.append(a);return a;};
+const maxdim=Math.max(data.config.rows,data.config.cols,data.config.depth);
+const scale=Math.min(155,280/Math.max(1,maxdim-1));
+const raw=data.coords.map(([z,y,x])=>[(x-y)*scale*.95, (x+y)*scale*.34-z*scale*.9]);
+const minx=Math.min(...raw.map(p=>p[0])),maxx=Math.max(...raw.map(p=>p[0])),miny=Math.min(...raw.map(p=>p[1])),maxy=Math.max(...raw.map(p=>p[1]));
+const pos=raw.map(p=>[360+p[0]-(minx+maxx)/2,220+p[1]-(miny+maxy)/2]);
+const name=v=>v===data.absent_class?'absent':String(v);
+const metric=(label,value)=>{const row=document.createElement('div');row.className='metric';const l=document.createElement('span'),r=document.createElement('strong');l.textContent=label;r.textContent=value;row.append(l,r);return row;};
+document.getElementById('subtitle').textContent=data.variant+' · seed '+data.seed+' · '+data.config.depth+' × '+data.config.rows+' × '+data.config.cols+' columns · '+data.config.gain+' gain';
+const inputs=document.getElementById('inputs');data.example.keys.forEach((key,i)=>inputs.append(metric('Node '+i+' · key '+key,'value '+data.example.values[i])));
+function render(){const t=data.steps[+slider.value];document.getElementById('cycle').textContent=t.step;svg.replaceChildren();
+const defs=el('defs',{}),marker=document.createElementNS('http://www.w3.org/2000/svg','marker');marker.setAttribute('id','arrow');marker.setAttribute('markerWidth','5');marker.setAttribute('markerHeight','5');marker.setAttribute('refX','4');marker.setAttribute('refY','2.5');marker.setAttribute('orient','auto');const tip=document.createElementNS('http://www.w3.org/2000/svg','path');tip.setAttribute('d','M0 0 L5 2.5 L0 5Z');tip.setAttribute('fill','#b8ceda');marker.append(tip);defs.append(marker);
+for(let receiver=0;receiver<pos.length;receiver++){for(let sender=0;sender<pos.length;sender++){if(receiver===sender||!data.adj[receiver][sender]||(selected!==null&&receiver!==selected))continue;
+const a=t.weights[receiver][sender], [x1,y1]=pos[sender],[x2,y2]=pos[receiver];const dist=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/dist,uy=(y2-y1)/dist;const shift=4;
+el('line',{x1:x1+ux*18-uy*shift,y1:y1+uy*18+ux*shift,x2:x2-ux*24-uy*shift,y2:y2-uy*24+ux*shift,stroke:'#b8ceda','stroke-opacity':.14+Math.min(.8,a*.9),'stroke-width':.5+Math.min(7,a*9),'marker-end':'url(#arrow)'});
+}}
+const order=pos.map((_,i)=>i).sort((a,b)=>pos[a][1]-pos[b][1]);
+for(const i of order){const [x,y]=pos[i],z=data.coords[i][0],r=11+Math.min(12,t.node_norms[i]*.7);
+const color=i===data.example.cue_node?'#edbd6c':i===data.example.source_node?'#73d9a2':z===0?'#77b7ff':'#8ba3b0';
+const circ=el('circle',{cx:x,cy:y,r,fill:color,'fill-opacity':(selected===null||selected===i) ? .93 : .55,stroke:selected===i?'white':'#0e151b','stroke-width':selected===i?3:2,cursor:'pointer'});
+circ.addEventListener('click',()=>{selected=selected===i?null:i;render()});
+el('text',{x,y:y+4,'text-anchor':'middle',fill:'#0e151b','font-size':12,'font-weight':700,'pointer-events':'none'},i);
+el('text',{x,y:y+r+15,'text-anchor':'middle',fill:'#a1b6c4','font-size':11,'pointer-events':'none'},'z'+z);
+}
+const metrics=document.getElementById('metrics');metrics.replaceChildren();
+for(const [l,v] of [['Query key',data.example.query],['Rule',data.example.rule||'retrieve'],['Expected',name(data.example.answer)],['Predicted',name(data.predicted)],['Max sum of gains',t.max_gain_sum.toFixed(3)],['Mean null mass',t.mean_null===null?'n/a':t.mean_null.toFixed(3)],['State RMS',t.state_rms.toFixed(3)],['Selected column',selected===null?'all':selected]])metrics.append(metric(l,v));
+if(selected!==null){metrics.append(metric('Self gain',t.weights[selected][selected].toFixed(3)));if(t.null)metrics.append(metric('Null gain',t.null[selected].toFixed(3)));}
+}
+slider.addEventListener('input',render);document.getElementById('clear').addEventListener('click',()=>{selected=null;render()});render();
+</script>
