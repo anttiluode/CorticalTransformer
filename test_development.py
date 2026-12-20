@@ -56,6 +56,13 @@ class TestDevelopment(unittest.TestCase):
         np.testing.assert_array_equal(ga,gb)
         switched,_=state(b,0.)
         self.assertGreater(float(np.max(np.abs(base-switched))),.01)
+        # Crossed-cue intervention changes only the controller input.
+        _,crossed,_=m.forward(x,r,control_drive=b,details=True)
+        np.testing.assert_array_equal(crossed,switched)
+        _,same,_=m.forward(a,r,control_drive=x,details=True)
+        np.testing.assert_array_equal(same,base)
+        replay=m.forward(x,r,query_states=base,recode_states=base)
+        np.testing.assert_allclose(replay.data,m.forward(x,r).data,atol=1e-7)
         exposed,_=state(x,1.)
         exposed2,_=state(a,1.)
         self.assertGreater(float(np.max(np.abs(exposed-exposed2))),.01)

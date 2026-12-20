@@ -53,7 +53,8 @@ class DevelopmentalTransformer(CorticalTransformer):
             self.params[name] = Tensor(rng.normal(0,scale/np.sqrt(src),(src,dst)), requires_grad=True)
 
     def forward(self, drive, read_mask, trace=False, train=False,
-                exposure=0., probe_scale=1., details=False, control_off=False):
+                exposure=0., probe_scale=1., details=False, control_off=False,
+                control_drive=None, query_states=None, recode_states=None):
         if not 0 <= exposure <= 1:
             raise ValueError("exposure outside [0,1]")
         c = self.c
@@ -62,8 +63,21 @@ class DevelopmentalTransformer(CorticalTransformer):
             raise ValueError("bad drive shape")
         if read_mask.shape != drive.shape[:2] or not np.all(read_mask.sum(-1)==1):
             raise ValueError("one output node per example required")
+        # Optional acute port intervention: change only what the controller
+        # receives, holding the content input and every weight fixed.
+        if control_drive is None:
+            control_drive=drive
+        else:
+            control_drive=np.asarray(control_drive,np.float32)
+            if control_drive.shape!=drive.shape:
+                raise ValueError("control drive shape mismatch")
         p = self.params if train else {k:Tensor(v.data) for k,v in self.params.items()}
         b, hd = drive.shape[0], c.width//c.heads
+        for override in (query_states,recode_states):
+            if override is not None and np.shape(override)!=(b,c.steps,self.n,c.width):
+                raise ValueError("control-state replay shape mismatch")
+        if train and (query_states is not None or recode_states is not None):
+            raise ValueError("state replay is a frozen intervention only")
         def heads(t):
             return t.reshape(b,self.n,c.heads,hd).transpose(0,2,1,3)
         mask=self.adj[None,None,:,:]
@@ -72,8 +86,8 @@ class DevelopmentalTransformer(CorticalTransformer):
         state=initial
         # Only the cue port fields/role flag are available when exposure == 0.
         # Neither the target node nor the correct answer is passed to the controller.
-        cue=Tensor(drive*self.cue_channels)@p["cue_embed"]
-        sensory=Tensor(drive*(1.-self.cue_channels))@p["sensory_embed"]
+        cue=Tensor(control_drive*self.cue_channels)@p["cue_embed"]
+        sensory=Tensor(control_drive*(1.-self.cue_channels))@p["sensory_embed"]
         anchor=cue+exposure*sensory
         field=anchor
         ctrl=anchor
@@ -94,15 +108,17 @@ class DevelopmentalTransformer(CorticalTransformer):
             # change routing. Control invariance is not attention invariance.
             x=rms(state)
             u=rms(active)
-            fb=Tensor(self.topdown)@u
-            q=heads((u@p["q"])+(fb@p["feedback_q"]))
+            query_u=u if query_states is None else rms(Tensor(query_states[:,t]))
+            recode_u=u if recode_states is None else rms(Tensor(recode_states[:,t]))
+            fb=Tensor(self.topdown)@query_u
+            q=heads((query_u@p["q"])+(fb@p["feedback_q"]))
             k=heads(x@p["k"])
             score=(q@k.transpose(0,1,3,2))*(probe_scale/np.sqrt(hd))
             a,null=gains(score,mask,c.gain,c.threshold,c.null_strength)
             v=heads(x@p["v"])
             routed=(a@v).transpose(0,2,1,3).reshape(b,self.n,c.width)@p["mix"]
             z=state+c.step_size*routed
-            select=(u@p["recode_select"]).sigmoid()
+            select=(recode_u@p["recode_select"]).sigmoid()
             if c.recode:
                 local=rms(z)
                 ff=((local@p["gate"]).silu()*(local@p["up"]))@p["down"]

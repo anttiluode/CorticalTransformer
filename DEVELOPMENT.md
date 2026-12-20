@@ -92,3 +92,12 @@ Each completed arm saves a checkpoint and report; summary.json is updated after 
 5. The baseline comparisons are not parameter-matched to the controller; better performance could arise from capacity or factorization. The controller-vs-controller comparisons are the matched causal tests.
 
 These are deliberately small synthetic experiments. No claims are made about novelty across the full literature, biological disease mechanisms, consciousness, or transfer to a pretrained LLM.
+
+## Results and later frozen audits
+
+[All 63 training runs and causal intervention results](results/development/README.md) are available. The switch experiment succeeds; gradual sensory withdrawal does not outperform the simpler always-isolated controller. The crossed-cue audit supplies independent conflicting instructions to the controller and content lattice and measures which one the output follows. An optional exact control-state replay into the query or recoding-gain branch further distinguishes those two routes. These interventions use frozen weights only.
+
+```bat
+python audit_controller.py runs/balanced_all runs/switch runs/mixed
+python replay_rules.py runs/mixed
+```
