@@ -1,0 +1,152 @@
+[
+  {
+    "run": "lattice_seed0",
+    "seed": 0,
+    "variant": "lattice",
+    "trained_recode": true,
+    "n": 512,
+    "tests": {
+      "True": {
+        "held_accuracy": 0.4296875,
+        "allowed_accuracy": 0.970703125,
+        "held_logit_minus_other_present": 2.5092275142669678,
+        "held_logit_minus_other_present_on_allowed": -2.579787254333496,
+        "held_logit_response_to_payload_change": 3.6528396606445312,
+        "paired_both_correct": 0.408203125
+      },
+      "False": {
+        "held_accuracy": 0.32421875,
+        "allowed_accuracy": 0.279296875,
+        "held_logit_minus_other_present": 0.9480563998222351,
+        "held_logit_minus_other_present_on_allowed": -0.034579455852508545,
+        "held_logit_response_to_payload_change": 0.7870544791221619,
+        "paired_both_correct": 0.1328125
+      }
+    }
+  },
+  {
+    "run": "lattice_seed1",
+    "seed": 1,
+    "variant": "lattice",
+    "trained_recode": true,
+    "n": 512,
+    "tests": {
+      "True": {
+        "held_accuracy": 0.220703125,
+        "allowed_accuracy": 0.984375,
+        "held_logit_minus_other_present": 1.0871573686599731,
+        "held_logit_minus_other_present_on_allowed": -1.7107019424438477,
+        "held_logit_response_to_payload_change": 2.0752289295196533,
+        "paired_both_correct": 0.212890625
+      },
+      "False": {
+        "held_accuracy": 0.240234375,
+        "allowed_accuracy": 0.345703125,
+        "held_logit_minus_other_present": 0.40425217151641846,
+        "held_logit_minus_other_present_on_allowed": -0.6491448879241943,
+        "held_logit_response_to_payload_change": 0.7941985726356506,
+        "paired_both_correct": 0.111328125
+      }
+    }
+  },
+  {
+    "run": "lattice_seed2",
+    "seed": 2,
+    "variant": "lattice",
+    "trained_recode": true,
+    "n": 512,
+    "tests": {
+      "True": {
+        "held_accuracy": 0.265625,
+        "allowed_accuracy": 0.9609375,
+        "held_logit_minus_other_present": 0.9334181547164917,
+        "held_logit_minus_other_present_on_allowed": -2.115510940551758,
+        "held_logit_response_to_payload_change": 1.897662878036499,
+        "paired_both_correct": 0.265625
+      },
+      "False": {
+        "held_accuracy": 0.310546875,
+        "allowed_accuracy": 0.27734375,
+        "held_logit_minus_other_present": 0.5685558319091797,
+        "held_logit_minus_other_present_on_allowed": -0.634316623210907,
+        "held_logit_response_to_payload_change": 1.0132843255996704,
+        "paired_both_correct": 0.091796875
+      }
+    }
+  },
+  {
+    "run": "no_recode_seed0",
+    "seed": 0,
+    "variant": "no_recode",
+    "trained_recode": false,
+    "n": 512,
+    "tests": {
+      "False": {
+        "held_accuracy": 0.814453125,
+        "allowed_accuracy": 0.998046875,
+        "held_logit_minus_other_present": 5.1480278968811035,
+        "held_logit_minus_other_present_on_allowed": -3.4340500831604004,
+        "held_logit_response_to_payload_change": 6.622488975524902,
+        "paired_both_correct": 0.814453125
+      },
+      "True": {
+        "held_accuracy": 0.154296875,
+        "allowed_accuracy": 0.466796875,
+        "held_logit_minus_other_present": 0.29439401626586914,
+        "held_logit_minus_other_present_on_allowed": -2.3959076404571533,
+        "held_logit_response_to_payload_change": 2.1701343059539795,
+        "paired_both_correct": 0.138671875
+      }
+    }
+  },
+  {
+    "run": "no_recode_seed1",
+    "seed": 1,
+    "variant": "no_recode",
+    "trained_recode": false,
+    "n": 512,
+    "tests": {
+      "False": {
+        "held_accuracy": 0.845703125,
+        "allowed_accuracy": 0.998046875,
+        "held_logit_minus_other_present": 5.351799011230469,
+        "held_logit_minus_other_present_on_allowed": -1.5982670783996582,
+        "held_logit_response_to_payload_change": 5.5672078132629395,
+        "paired_both_correct": 0.845703125
+      },
+      "True": {
+        "held_accuracy": 0.1640625,
+        "allowed_accuracy": 0.32421875,
+        "held_logit_minus_other_present": 0.34930533170700073,
+        "held_logit_minus_other_present_on_allowed": -1.9642784595489502,
+        "held_logit_response_to_payload_change": 1.8731358051300049,
+        "paired_both_correct": 0.09765625
+      }
+    }
+  },
+  {
+    "run": "no_recode_seed2",
+    "seed": 2,
+    "variant": "no_recode",
+    "trained_recode": false,
+    "n": 512,
+    "tests": {
+      "False": {
+        "held_accuracy": 0.849609375,
+        "allowed_accuracy": 1.0,
+        "held_logit_minus_other_present": 5.994601249694824,
+        "held_logit_minus_other_present_on_allowed": -2.1936287879943848,
+        "held_logit_response_to_payload_change": 6.364136695861816,
+        "paired_both_correct": 0.849609375
+      },
+      "True": {
+        "held_accuracy": 0.177734375,
+        "allowed_accuracy": 0.349609375,
+        "held_logit_minus_other_present": 0.4326251745223999,
+        "held_logit_minus_other_present_on_allowed": -0.5674428939819336,
+        "held_logit_response_to_payload_change": 0.7734355926513672,
+        "paired_both_correct": 0.0546875
+      }
+    }
+  }
+]
